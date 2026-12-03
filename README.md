@@ -1,32 +1,76 @@
-# Enterprise Network & Web Application Security Lab
+# Enterprise Penetration Testing Lab
 
-**Status: portfolio starter; hands-on assessment pending.**
+## Project Overview
 
-## Scenario
-A fictional retailer requests an authorized pre-deployment review of an internal Linux server and a deliberately vulnerable storefront. The objective is to identify exposed services, inspect network traffic, assess web controls, validate findings and recommend remediation.
+Hands-on security assessment of a controlled
+virtual laboratory, focusing on network security,
+service enumeration, web application security,
+secure code review and Python automation.
 
-## Scope
-Only personally controlled, isolated lab systems and authorized training exercises. No production assets, employer systems, real credentials or customer data. Stop testing if unexpected impact occurs.
+## Lab Environment
 
-## Architecture
-```mermaid
-flowchart TD
-    K[Kali testing workstation] --> N[Host-only lab network]
-    N --> M[Metasploitable 2]
-    K --> J[Local OWASP Juice Shop]
-```
+- Host: macOS
+- Hypervisor: UTM
+- Assessment workstation: Kali Linux ARM64
+- Target: Metasploitable 2
+- Application: DVWA
+- Network: 192.168.56.0/24
 
-## Workflow
-| Activity | Tool | Evidence | Status |
-|---|---|---|---|
-| Service discovery | Nmap | Scan output and screenshot | Pending |
-| HTTP traffic review | Wireshark | Redacted packet screenshot | Pending |
-| Web request inspection | Burp Suite | Redacted HTTP history and Repeater screenshot | Pending |
-| Service corroboration | Metasploit | Auxiliary module output | Pending |
-| Web vulnerability exercises | OWASP / Web Security Academy | Completed exercise screenshots | Pending |
-| Risk and remediation | Assessment report | Verified findings | Pending |
+## Tools and Technologies
 
-See [lab instructions](labs/workbook.md), [report template](reports/assessment.md), and [evidence guidance](evidence/README.md).
+- Nmap
+- Wireshark
+- Metasploit Framework
+- Burp Suite Community Edition
+- Python 3
+- Linux networking
+- Git and GitHub
 
-## Limitations
-This repository is a prepared lab workbook, not a claim of completed testing or professional client work. No scan results or screenshots have been fabricated. Metasploit service checks do not establish exploitation.
+## Assessment Results
+
+- 23 open TCP ports identified
+- 9 documented security observations
+- 5 missing HTTP security headers
+- Default credentials validated
+- Unencrypted authentication observed
+- HTML injection confirmed
+- Output encoding controls evaluated
+- Automated JSON security report generated
+
+## Technical Skills Demonstrated
+
+- Network reconnaissance
+- Network troubleshooting
+- Packet analysis
+- Vulnerability assessment
+- HTTP request and response analysis
+- Secure code review
+- Python security automation
+- Risk assessment and remediation
+- Technical documentation
+
+## Repository Structure
+
+- documentation/ : Architecture and methodology
+- evidence/ : Technical assessment results
+- reports/ : Security findings and recommendations
+- scripts/ : Python security automation
+
+## Documentation
+
+- [Network Architecture](documentation/network-architecture.md)
+- [Testing Methodology](documentation/testing-methodology.md)
+- [Vulnerability Inventory](reports/vulnerability-inventory.md)
+- [Python Security Audit](scripts/security_audit.py)
+- [JSON Assessment Results](scripts/security_report.json)
+
+## Scope and Limitations
+
+All testing was conducted against personally
+controlled laboratory systems.
+
+No corporate or production systems were tested.
+Risk ratings are preliminary.
+Open ports do not automatically imply vulnerabilities.
+JavaScript execution was not demonstrated.
+
