@@ -1,46 +1,66 @@
 import http.client
 import json
 from datetime import datetime, timezone
+from pathlib import Path
 
 TARGET = "192.168.56.101"
+TIMEOUT = 5
+REPORT_FILE = Path(__file__).resolve().parent / "security_report.json"
 
 SECURITY_HEADERS = [
     "Content-Security-Policy",
     "X-Frame-Options",
     "X-Content-Type-Options",
     "Referrer-Policy",
-    "Permissions-Policy"
+    "Permissions-Policy",
 ]
 
-report = {
-    "target": TARGET,
-    "timestamp": datetime.now(timezone.utc).isoformat()
-}
 
-connection = http.client.HTTPConnection(TARGET, timeout=5)
+def audit():
+    report = {
+        "target": TARGET,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
 
-try:
-    connection.request("GET", "/")
-    response = connection.getresponse()
-    headers = dict(response.getheaders())
-    headers = {k.lower(): v for k, v in headers.items()}
+    conn = http.client.HTTPConnection(TARGET, timeout=TIMEOUT)
 
-    report["status_code"] = response.status
-    report["server"] = headers.get("server", "Not disclosed")
-    report["powered_by"] = headers.get("x-powered-by", "Not disclosed")
-    report["transport"] = "Unencrypted HTTP"
-    report["missing_security_headers"] = [
-        h for h in SECURITY_HEADERS
-        if h.lower() not in headers
-    ]
+    try:
+        conn.request("GET", "/")
+        response = conn.getresponse()
+        headers = {k.lower(): v for k, v in response.getheaders()}
 
-except (OSError, http.client.HTTPException) as error:
-    report["error"] = str(error)
+        report["status_code"] = response.status
+        report["server"] = headers.get("server", "Not disclosed")
+        report["powered_by"] = headers.get("x-powered-by", "Not disclosed")
+        report["transport"] = "Unencrypted HTTP"
+        report["missing_security_headers"] = [
+            header for header in SECURITY_HEADERS
+            if header.lower() not in headers
+        ]
 
-finally:
-    connection.close()
+    except (OSError, http.client.HTTPException) as error:
+        report["error"] = str(error)
 
-print(json.dumps(report, indent=4))
+    finally:
+        conn.close()
 
-with open("security_report.json", "w") as file:
-    json.dump(report, file, indent=4)
+    return report
+
+
+def main():
+    report = audit()
+    print(json.dumps(report, indent=4))
+
+    if "error" in report:
+        return 1
+
+    REPORT_FILE.write_text(
+        json.dumps(report, indent=4) + "\n",
+        encoding="utf-8",
+    )
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

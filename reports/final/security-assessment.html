@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Security Assessment</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="report.css" />
+</head>
+<body>
+<h1
+id="enterprise-network-web-application-security-assessment">Enterprise
+Network &amp; Web Application Security Assessment</h1>
+<table>
+<thead>
+<tr>
+<th>Report Information</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Author</td>
+<td>Cedrick Lenghu</td>
+</tr>
+<tr>
+<td>Assessment Date</td>
+<td>December 3, 2026</td>
+</tr>
+<tr>
+<td>Report Version</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Personal Cybersecurity Lab</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Initial assessment completed</td>
+</tr>
+<tr>
+<td>Remediation</td>
+<td>Pending</td>
+</tr>
+</tbody>
+</table>
+<h2 id="executive-summary">Executive Summary</h2>
+<p>This project evaluates the security posture of a deliberately
+vulnerable Linux server and web application in a controlled virtual
+laboratory.</p>
+<p>The assessment identified 23 open TCP ports, nine security
+observations and five missing HTTP security headers on the tested
+endpoint.</p>
+<p>Testing focused on network service enumeration, authentication
+security, HTTP traffic analysis, application security, source code
+review and Python automation.</p>
+<h2 id="scope">Scope</h2>
+<ul>
+<li>Assessment workstation: Kali Linux ARM64</li>
+<li>Target: Metasploitable 2</li>
+<li>Web application: DVWA</li>
+<li>Hypervisor: UTM</li>
+<li>Network: 192.168.56.0/24</li>
+<li>Assessment IP: 192.168.56.100</li>
+<li>Target IP: 192.168.56.101</li>
+</ul>
+<p>No corporate or production systems were tested.</p>
+<h2 id="testing-methodology">Testing Methodology</h2>
+<p>Network connectivity and exposed services were assessed using Linux
+networking utilities and Nmap. Wireshark was used for packet analysis,
+Metasploit for controlled laboratory testing, and Burp Suite for HTTP
+request and response inspection.</p>
+<p>DVWA source code was reviewed at Low, Medium and High security levels
+to evaluate input handling and output encoding.</p>
+<h2 id="key-findings">Key Findings</h2>
+<ul>
+<li>Unencrypted HTTP communication and authentication.</li>
+<li>Valid default application credentials.</li>
+<li>Disclosure of software versions and default credentials.</li>
+<li>Legacy server-side software components.</li>
+<li>Missing HTTP security headers.</li>
+<li>Improper output encoding at Low security.</li>
+<li>Network service exposure requiring further evaluation.</li>
+</ul>
+<p>The detailed findings register is available in the <a
+href="https://github.com/clex470/enterprise-penetration-testing-lab/blob/main/reports/vulnerability-inventory.md">Vulnerability
+Inventory</a>. ## Security Automation</p>
+<p>A Python script was implemented to inspect HTTP responses, identify
+disclosed software versions, detect missing security headers and
+generate structured JSON assessment results.</p>
+<p>The script and its output are available in the scripts directory.</p>
+<h2 id="potential-business-impact">Potential Business Impact</h2>
+<p>In a production environment, comparable weaknesses could contribute
+to unauthorized access, credential exposure, application manipulation
+and increased attack surface.</p>
+<p>Actual business impact would depend on asset criticality, network
+accessibility and existing security controls.</p>
+<h2 id="remediation-recommendations">Remediation Recommendations</h2>
+<ol type="1">
+<li>Replace default credentials and remove credential disclosures.</li>
+<li>Enforce HTTPS for authentication and application traffic.</li>
+<li>Upgrade unsupported software components.</li>
+<li>Disable unnecessary network services.</li>
+<li>Implement appropriate HTTP security headers.</li>
+<li>Apply context-aware output encoding.</li>
+<li>Perform follow-up security testing after remediation.</li>
+</ol>
+<h2 id="validation-and-limitations">Validation and Limitations</h2>
+<p>HTML injection was confirmed at Low security. Output encoding was
+verified for the tested input at High security.</p>
+<p>JavaScript execution was not demonstrated. Full OWASP coverage was
+not performed. Open ports do not automatically constitute
+vulnerabilities.</p>
+<p>Risk ratings are preliminary and context-dependent. Comprehensive
+remediation and retesting remain pending.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>This laboratory demonstrates practical experience in network security
+assessment, web application testing, secure code review, security
+automation, technical documentation and risk-based remediation
+planning.</p>
+</body>
+</html>

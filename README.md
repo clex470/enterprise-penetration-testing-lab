@@ -1,76 +1,107 @@
-# Enterprise Penetration Testing Lab
+# Enterprise Network & Web Application Security Lab
 
-## Project Overview
+I built this lab to develop my skills in network security, web application testing and Python automation.
 
-Hands-on security assessment of a controlled
-virtual laboratory, focusing on network security,
-service enumeration, web application security,
-secure code review and Python automation.
+The environment runs locally on my Mac using UTM, with Kali Linux as the testing workstation and Metasploitable 2 as the target.
 
 ## Lab Environment
 
-- Host: macOS
-- Hypervisor: UTM
-- Assessment workstation: Kali Linux ARM64
-- Target: Metasploitable 2
-- Application: DVWA
-- Network: 192.168.56.0/24
+| Component | Configuration |
+|---|---|
+| Host | macOS |
+| Hypervisor | UTM |
+| Workstation | Kali Linux ARM64 |
+| Target | Metasploitable 2 |
+| Application | DVWA |
+| Network | 192.168.56.0/24 |
+| Kali IP | 192.168.56.100 |
+| Target IP | 192.168.56.101 |
 
-## Tools and Technologies
+## Network Architecture
 
-- Nmap
-- Wireshark
-- Metasploit Framework
-- Burp Suite Community Edition
-- Python 3
-- Linux networking
-- Git and GitHub
+```mermaid
+flowchart TD
+    A[macOS - UTM] --> B[Lab Network]
+    B --> C[Kali Linux - 192.168.56.100]
+    B --> D[Metasploitable 2 - 192.168.56.101]
+    C --> E[Nmap / Wireshark / Metasploit]
+    C --> F[Burp Suite / Python]
+    D --> G[DVWA / Apache / PHP]
+    D --> H[Network Services]
+```
+
+## What I Tested
+
+### Network Security
+
+I verified network connectivity, reviewed the routing table and used Nmap to identify exposed TCP services.
+
+I used Wireshark to inspect HTTP traffic and Metasploit for controlled laboratory testing.
+
+### Web Application Security
+
+Using Burp Suite Proxy and Repeater, I inspected HTTP requests, authentication parameters, cookies and server responses.
+
+I also compared DVWA source code at Low, Medium and High security levels to understand how output encoding affects application security.
+
+### Python Automation
+
+I used Python to automate HTTP security checks and export the results to a JSON file.
+
+The script identifies missing security headers and collects server information.
 
 ## Assessment Results
 
-- 23 open TCP ports identified
-- 9 documented security observations
-- 5 missing HTTP security headers
-- Default credentials validated
-- Unencrypted authentication observed
-- HTML injection confirmed
-- Output encoding controls evaluated
-- Automated JSON security report generated
+| Observation | Result |
+|---|---|
+| Open TCP ports | 23 |
+| Security observations | 9 |
+| Missing HTTP security headers | 5 |
+| Default credentials | Validated |
+| Cleartext authentication | Observed |
+| HTML injection | Confirmed at Low security |
+| Output encoding | Verified for tested input at High security |
+| JSON report | Generated and validated |
 
-## Technical Skills Demonstrated
+## Lessons Learned
 
-- Network reconnaissance
-- Network troubleshooting
-- Packet analysis
-- Vulnerability assessment
-- HTTP request and response analysis
-- Secure code review
-- Python security automation
-- Risk assessment and remediation
-- Technical documentation
+Open ports do not necessarily indicate vulnerabilities. Each exposed service must be evaluated in context.
 
-## Repository Structure
+The DVWA tests also showed the difference between reflecting user input, rendering HTML and executing JavaScript.
 
-- documentation/ : Architecture and methodology
-- evidence/ : Technical assessment results
-- reports/ : Security findings and recommendations
-- scripts/ : Python security automation
+Comparing the source code helped me understand why context-aware output encoding is more reliable than filtering individual HTML tags.
 
-## Documentation
+## Project Files
 
-- [Network Architecture](documentation/network-architecture.md)
-- [Testing Methodology](documentation/testing-methodology.md)
-- [Vulnerability Inventory](reports/vulnerability-inventory.md)
-- [Python Security Audit](scripts/security_audit.py)
-- [JSON Assessment Results](scripts/security_report.json)
+- [Network architecture](documentation/network-architecture.md)
+- [Testing methodology](documentation/testing-methodology.md)
+- [Security assessment](reports/assessment.md)
+- [Vulnerability inventory](reports/vulnerability-inventory.md)
+- [Python audit script](scripts/security_audit.py)
+- [JSON results](scripts/security_report.json)
+- [Technical evidence](evidence/)
+- [Lab workbook](labs/workbook.md)
+
+## Tools
+
+- Kali Linux
+- Nmap
+- Wireshark
+- Metasploit Framework
+- Burp Suite
+- Python 3
+- Git and GitHub
 
 ## Scope and Limitations
 
-All testing was conducted against personally
-controlled laboratory systems.
+All tests were conducted on personally controlled laboratory systems.
 
-No corporate or production systems were tested.
-Risk ratings are preliminary.
-Open ports do not automatically imply vulnerabilities.
-JavaScript execution was not demonstrated.
+No employer, customer or production infrastructure was tested.
 
+Risk ratings are preliminary. JavaScript execution was not demonstrated. Comprehensive remediation and retesting remain pending.
+
+## Author
+
+Cedrick Lenghu
+
+IT Infrastructure | Networking | Cybersecurity

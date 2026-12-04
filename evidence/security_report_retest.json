@@ -1,0 +1,15 @@
+{
+    "target": "192.168.56.101",
+    "timestamp": "2026-12-03T23:55:38.889115+00:00",
+    "status_code": 200,
+    "server": "Apache/2.2.8 (Ubuntu) DAV/2",
+    "powered_by": "PHP/5.2.4-2ubuntu5.10",
+    "transport": "Unencrypted HTTP",
+    "missing_security_headers": [
+        "Content-Security-Policy",
+        "X-Frame-Options",
+        "X-Content-Type-Options",
+        "Referrer-Policy",
+        "Permissions-Policy"
+    ]
+}
