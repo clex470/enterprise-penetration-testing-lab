@@ -1,5 +1,14 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pem
+*.key
 *.pcap
 *.pcapng
-.env
-*.key
-*.pem
+*.burp
+*.log
+.DS_Store
+
+
+*.bundle
